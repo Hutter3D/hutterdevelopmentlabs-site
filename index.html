@@ -177,6 +177,8 @@ header .btn { align-self: center; }
 .scene .fig.office .jolt.on { visibility: visible; }
 .scene .fig.office .hit { position: absolute; }
 @media (max-width: 40rem) { .scene .fig.office .jolt, .scene .fig.office .hit { display: none; } }
+.office-wrap .where { align-self: center; margin-right: 0 !important; } /* Matt 12/15: "center it below the cartoon" */
+.scene .fig.office .say { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -224,7 +226,7 @@ header .btn { align-self: center; }
   <div class="wrap">
     <h1 class="sr-only">Hutter Development Labs</h1>
     <div class="scene">
-      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""><span class="jolts" aria-hidden="true"></span></div><img class="where" src="assets/serving_clients.webp" width="1856" height="222" alt="Serving clients globally."></div>
+      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""><span class="jolts" aria-hidden="true"></span><svg class="say" viewBox="0 0 1920 1080" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><image href="assets/we_are_a_company.webp?v=2" x="300" y="735" width="260" height="130"/></svg></div><!-- Matt 12/15: tagline removed for now (assets/serving_clients.webp kept) --></div>
     </div>
   </div>
 </main>
@@ -315,5 +317,8 @@ header .btn { align-self: center; }
   addEventListener('load', function () { fig.querySelectorAll('.jolt').forEach(function (j) { j.style.backgroundImage = 'url(assets/jolt/' + j.dataset.k + '.webp)'; }); });
 })();
 </script>
+<script>/* Matt 12/15: cartoon "a little too fast": play at 80% (12 s loop runs 15 s) */
+(function(){var v=document.querySelector('.fig.office video');if(!v)return;var r=0.8;
+function set(){v.defaultPlaybackRate=r;v.playbackRate=r;}set();['loadedmetadata','play'].forEach(function(e){v.addEventListener(e,set);});})();</script>
 </body>
 </html>
