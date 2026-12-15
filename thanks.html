@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hutter Development Labs</title>
+<meta name="description" content="Hutter Development Labs.">
+<meta property="og:title" content="Hutter Development Labs">
+<meta property="og:description" content="Hutter Development Labs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23243140'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3EHDL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-paper: #ffffff;
+  --color-ink: oklch(24% 0.02 250);
+  --color-muted: oklch(45% 0.015 250);
+  --color-thin: #8a8f95;
+  --color-link: var(--color-thin);
+  --color-link-hover: oklch(14% 0.01 250);
+  --color-rule: oklch(86% 0.006 250);
+  --color-accent: oklch(32% 0.03 250);
+  --color-accent-ink: #ffffff;
+  --color-focus: oklch(55% 0.12 250);
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --measure: 72rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-display: clamp(2.75rem, 7.2vw, 6.25rem);
+  --radius: 2px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+.wrap { width: 100%; max-width: var(--measure); margin-inline: auto; padding-inline: var(--gutter); }
+a { color: inherit; }
+a:active { color: var(--color-muted); }
+a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.wordmark { display: inline-block; text-decoration: none; font-family: var(--font-sans); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.035em; line-height: 1.2; color: var(--color-ink); }
+.wordmark > span { font-weight: 400; letter-spacing: -0.01em; margin-left: 0.1em; color: var(--color-thin); }
+.wordmark sup { font-size: 0.5em; line-height: 0; vertical-align: super; margin-left: 0.05em; font-weight: 400; color: var(--color-thin); }
+
+main { flex: 1; display: flex; }
+main .wrap { width: 100%; display: flex; flex-direction: column; padding-block: 0 0.5rem; }
+main .btn { align-self: flex-start; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.btn {
+  display: inline-block; padding-block: 0.9rem; text-decoration: none;
+  font-family: var(--font-sans); font-size: var(--step-0); font-weight: 400; line-height: 1.2;
+  color: var(--color-link); transition: color 0.2s ease;
+}
+.btn:hover, .btn:focus-visible { color: var(--color-link-hover); }
+.btn:active { color: var(--color-link-hover); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wordmark .dl .rest { visibility: hidden; }
+.wordmark .dl .caret { display: inline-block; width: 2px; height: 0.9em; margin: 0 1px 0 0; vertical-align: -0.08em; background: var(--color-thin); transition: opacity 0.3s; }
+.wordmark .dl .caret.off { opacity: 0; }
+.wordmark:active { opacity: 0.8; }
+
+
+footer .wrap {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem;
+  background: linear-gradient(var(--color-rule), var(--color-rule)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat; color: var(--color-thin); font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.page { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block: 2rem 3rem; text-align: left; }
+.page h1 { width: 100%; max-width: 30rem; margin: 0 auto 2rem; font-weight: 400; font-size: 1.75rem; letter-spacing: -0.01em; line-height: 1.2; color: var(--color-ink); }
+form { width: 100%; max-width: 30rem; margin-inline: auto; }
+.field { margin: 0 0 1.5rem; }
+label { display: block; font-size: 0.9375rem; color: var(--color-thin); margin-bottom: 0.25rem; }
+input, textarea { width: 100%; font: inherit; color: var(--color-ink); background: transparent; border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; padding: 0.5rem 0; transition: border-color 0.2s ease; }
+textarea { min-height: 8rem; resize: vertical; }
+input:hover, textarea:hover { border-bottom-color: var(--color-thin); }
+input:focus, textarea:focus { outline: none; border-bottom-color: var(--color-ink); box-shadow: 0 1px 0 0 var(--color-ink); }
+input:focus-visible, textarea:focus-visible { outline: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+button.btn { background: none; border: 0; padding-inline: 0; cursor: pointer; }
+.actions { margin-top: 0.5rem; }
+.center { text-align: center; }
+.page.center h1 { margin-inline: 0; }
+.page.center { align-items: center; }
+.page.center .btn { margin-top: 1rem; }
+/* Sheet on a desk (Matt 12/14 reference: presentation boards with soft shadow). Even margins: one gap outside, one inset inside. */
+:root { --sheet-gap: clamp(12px, 3.5vw, 56px); --sheet-inset: clamp(20px, 3.5vw, 56px); }
+html { min-height: 100%; background: #e3e4e5 radial-gradient(ellipse 80% 70% at 50% 35%, #eceded 0%, #e3e4e5 60%, #d9dadb 100%) fixed; }
+body {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--sheet-gap));
+  margin: var(--sheet-gap) auto;
+  padding: var(--sheet-inset);
+  min-height: calc(100vh - 2 * var(--sheet-gap));
+  min-height: calc(100svh - 2 * var(--sheet-gap));
+  background: #ffffff url("assets/paper_cotton.webp") repeat;
+  background-size: 384px 384px; /* 768px cotton-paper tile at 2x (Matt 12/14 reference: specks and short fibres) */
+  box-shadow: 0 1px 1px rgba(20, 24, 28, 0.04), 0 4px 10px rgba(20, 24, 28, 0.05), 0 22px 44px -10px rgba(20, 24, 28, 0.18);
+}
+.wrap { max-width: none; padding-inline: 0; }
+header .wrap { padding-block: 0 1.5rem; }
+footer .wrap { padding-block: 1.5rem 0; background-size: 100% 1px; }
+/* Printed on the card (Matt 12/14: tangible): ink spreads a hair into the fibres and wears where the stock is rough. */
+body { position: relative; text-shadow: 0 0 0.5px rgba(31, 38, 48, 0.35); }
+body::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: url("assets/inkwear.webp") repeat; background-size: 256px 256px; }
+.scene .art { filter: drop-shadow(0 0 0.35px rgba(31, 38, 48, 0.4)); }
+/* Letterpress (Matt 12/14: "the site context with its black and grey wants to be in the imprint", "not any more bold", no grey card, no 90s drop shadow):
+   ink prints in the site's own colors at the glyph's own weight on the live white card, and takes a little unevenly on the paper tooth
+   (assets/inktake.png, a pre-made tile so phones stay at 60 fps). Each stroke is debossed (Matt 12/14: "a nicely debossed hallmark card... can be felt"): a soft pressed dip lit from the upper left, shadow on the upper-left shoulder, light catching the lower-right rim. Card is a soft warm white so the lit rim shows. Deboss depth follows ink darkness: black ink full, grey text half (Matt 12/14: "make grey half black deboss"); the pale rules print flat. */
+body { background-color: #fbf9f4; background-blend-mode: multiply; }
+.scene .fig, header .wrap, footer .wrap, main h1, main h2, main p, form label { filter: url(#press); }
+main .btn, form button { filter: url(#press-f); } /* wider region so the focus ring is not clipped (r24 LP-1) */
+/* Grey text thinner (Matt 12/14: "make the grey texts in the website thinner"). */
+.wordmark > span, .wordmark sup, .btn, footer, label { font-weight: 300; }
+/* Hutter slightly larger than the rest of the wordmark (Matt 12/14); Development Labs stays at 1.25rem. */
+.wordmark { font-size: 1.3125rem; }
+.wordmark > span { font-size: 0.9524em; }
+
+/* Matt 12/14: footer removed; "Serving Clients Globally" moves to the header, right side. */
+header .where { color: var(--color-thin); font-size: 0.9375rem; font-weight: 300; }
+
+/* Matt 12/14 iPhone: in Safari the heading, labels and buttons on this page vanished (each carries its own SVG
+   filter); the header block rendered. Safari only: page text prints as plain ink, no per-element filter. */
+@supports (font: -apple-system-body) {
+  main h1, main h2, main p, form label, main .btn, form button { filter: none; }
+}
+</style>
+</head>
+<body>
+<svg class="press-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+<filter id="press" x="-4%" y="-40%" width="108%" height="180%" color-interpolation-filters="sRGB">
+<feImage href="assets/inktake.png" x="-64" y="-64" width="128" height="128" preserveAspectRatio="none" result="tile0"/><feTile in="tile0" result="tile"/>
+<feComponentTransfer in="tile" result="cov"><feFuncA type="linear" slope="100" intercept="0"/></feComponentTransfer>
+<feComponentTransfer in="tile" result="grain"><feFuncA type="linear" slope="0.14" intercept="0.86"/></feComponentTransfer>
+<feComposite in="grain" in2="cov" operator="in" result="grainc"/>
+<feFlood flood-color="#000000" flood-opacity="1"/><feComposite in2="cov" operator="out" result="fill"/>
+<feMerge result="take"><feMergeNode in="grainc"/><feMergeNode in="fill"/></feMerge>
+<feComposite in="SourceGraphic" in2="take" operator="in" result="ink"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.299 -0.587 -0.114 0 1" result="dk0"/><feComponentTransfer in="dk0" result="dk1"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0.042 0.083 0.125 0.167 0.208 0.25 0.292 0.333 0.375 0.417 0.458 0.5 0.524 0.548 0.571 0.595 0.619 0.643 0.667 0.69 0.714 0.738 0.762 0.786 0.81 0.833 0.857 0.881 0.905 0.929 0.952 0.976 1 1 1 1 1 1 1 1"/></feComponentTransfer><feComposite in="dk1" in2="SourceAlpha" operator="in" result="darkink"/><feGaussianBlur in="darkink" stdDeviation="0.85" result="h"/>
+<feOffset in="h" dx="-1" dy="-1" result="hp"/><feOffset in="h" dx="1" dy="1" result="hm"/>
+<feComposite in="hp" in2="hm" operator="arithmetic" k1="0" k2="1.7" k3="-1.7" k4="0" result="dkm"/>
+<feComposite in="hm" in2="hp" operator="arithmetic" k1="0" k2="1.7" k3="-1.7" k4="0" result="ltm"/>
+<feFlood flood-color="#1c1a17" flood-opacity="0.14"/><feComposite in2="dkm" operator="in" result="dk"/>
+<feFlood flood-color="#ffffff" flood-opacity="0.7"/><feComposite in2="ltm" operator="in" result="lt0"/><feComposite in="lt0" in2="SourceAlpha" operator="out" result="lt"/>
+<feMerge><feMergeNode in="ink"/><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge>
+</filter>
+<filter id="press-f" x="-25%" y="-60%" width="150%" height="220%" color-interpolation-filters="sRGB">
+<feImage href="assets/inktake.png" x="-64" y="-64" width="128" height="128" preserveAspectRatio="none" result="tile0"/><feTile in="tile0" result="tile"/>
+<feComponentTransfer in="tile" result="cov"><feFuncA type="linear" slope="100" intercept="0"/></feComponentTransfer>
+<feComponentTransfer in="tile" result="grain"><feFuncA type="linear" slope="0.14" intercept="0.86"/></feComponentTransfer>
+<feComposite in="grain" in2="cov" operator="in" result="grainc"/>
+<feFlood flood-color="#000000" flood-opacity="1"/><feComposite in2="cov" operator="out" result="fill"/>
+<feMerge result="take"><feMergeNode in="grainc"/><feMergeNode in="fill"/></feMerge>
+<feComposite in="SourceGraphic" in2="take" operator="in" result="ink"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.299 -0.587 -0.114 0 1" result="dk0"/><feComponentTransfer in="dk0" result="dk1"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0.042 0.083 0.125 0.167 0.208 0.25 0.292 0.333 0.375 0.417 0.458 0.5 0.524 0.548 0.571 0.595 0.619 0.643 0.667 0.69 0.714 0.738 0.762 0.786 0.81 0.833 0.857 0.881 0.905 0.929 0.952 0.976 1 1 1 1 1 1 1 1"/></feComponentTransfer><feComposite in="dk1" in2="SourceAlpha" operator="in" result="darkink"/><feGaussianBlur in="darkink" stdDeviation="0.85" result="h"/>
+<feOffset in="h" dx="-1" dy="-1" result="hp"/><feOffset in="h" dx="1" dy="1" result="hm"/>
+<feComposite in="hp" in2="hm" operator="arithmetic" k1="0" k2="1.7" k3="-1.7" k4="0" result="dkm"/>
+<feComposite in="hm" in2="hp" operator="arithmetic" k1="0" k2="1.7" k3="-1.7" k4="0" result="ltm"/>
+<feFlood flood-color="#1c1a17" flood-opacity="0.14"/><feComposite in2="dkm" operator="in" result="dk"/>
+<feFlood flood-color="#ffffff" flood-opacity="0.7"/><feComposite in2="ltm" operator="in" result="lt0"/><feComposite in="lt0" in2="SourceAlpha" operator="out" result="lt"/>
+<feMerge><feMergeNode in="ink"/><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge>
+</filter></defs></svg>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="Hutter Development Labs">Hutter <span class="dl">Development Labs<sup>™</sup></span></a>
+    <span class="where">Serving Clients Globally</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page center">
+    <h1>Thank you. We will be in touch.</h1>
+    <a class="btn" href="index.html">Back</a>
+  </div>
+</main>
+
+<script>
+/* Wordmark: "Development Labs" types out from "Hutter" and resets every 14 s (Matt 12/14; synced to the illustration loop). Pauses on hover/focus; off under reduced motion. */
+(function () {
+  var dl = document.querySelector('.wordmark .dl');
+  if (!dl || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wm = dl.parentNode, sup = dl.querySelector('sup'), text = 'Development Labs';
+  var t = document.createElement('span'), c = document.createElement('span'), r = document.createElement('span');
+  t.className = 'typed'; c.className = 'caret off'; r.className = 'rest';
+  dl.textContent = ''; dl.append(t, c, r); if (sup) dl.append(sup);
+  var PERIOD = 14000, TYPE = 75, ERASE = 30, paused = false, timers = [];
+  function set(n) { t.textContent = text.slice(0, n); r.textContent = text.slice(n); if (sup) sup.style.visibility = n === text.length ? 'visible' : 'hidden'; }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function cycle() {
+    clear();
+    if (paused) { set(text.length); c.classList.add('off'); return; }
+    set(0); c.classList.remove('off');
+    for (var i = 1; i <= text.length; i++) (function (n) { at(400 + n * TYPE, function () { set(n); }); })(i);
+    var typed = 400 + text.length * TYPE;
+    at(typed + 900, function () { c.classList.add('off'); });
+    var eraseAt = PERIOD - text.length * ERASE - 500;
+    at(eraseAt, function () { c.classList.remove('off'); });
+    for (var j = 1; j <= text.length; j++) (function (n) { at(eraseAt + 300 + n * ERASE, function () { set(text.length - n); }); })(j);
+  }
+  function hold() { paused = true; clear(); set(text.length); c.classList.add('off'); }
+  function release() { paused = false; }
+  wm.addEventListener('mouseenter', hold); wm.addEventListener('focus', hold);
+  wm.addEventListener('mouseleave', release); wm.addEventListener('blur', release);
+  set(0); cycle(); setInterval(cycle, PERIOD);
+})();
+</script>
+</body>
+</html>
