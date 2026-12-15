@@ -169,15 +169,14 @@ header .btn { align-self: center; }
 }
 .scene .fig.office .rwall { display: none; position: absolute; top: 0; left: calc(787 / 806 * 100%); width: calc(26 / 806 * 100%); height: 100%; mix-blend-mode: multiply; }
 @media (max-width: 40rem) { .scene .fig.office .rwall { display: block; } }
-/* Jump scare (Matt 12/14): mouse in front of the top-right desk guy's face plays his jolt (Office-Jolt.svg, 18 frames, 0.6 s) and a yelp.
-   Video and jolt overlay are composited together, then the group multiplies onto the paper, so the white overlay hides him without a white box. */
+/* Jump scares (Matt 12/14): hover or tap any scene and its people jolt (Office-Interactive.svg from Matt's figures pack, 17 frames, 0.57 s) with a yelp.
+   Video and overlays are composited together, then the group multiplies onto the paper. Overlays are transparent except where the figures change, so walkers stay visible. */
 .scene .fig.office { position: relative; mix-blend-mode: multiply; }
 .scene .fig.office video, .scene .fig.office .rwall { mix-blend-mode: normal; }
-.scene .fig.office .jolt { position: absolute; left: calc(1555 / 1920 * 100%); top: calc(136 / 1080 * 100%); width: calc(142 / 1920 * 100%); height: calc(134 / 1080 * 100%);
-  background: url(assets/office_jolt.webp) 0 0 / 1800% 100% no-repeat; visibility: hidden; pointer-events: none; }
+.scene .fig.office .jolt { position: absolute; background-repeat: no-repeat; background-position: 0 0; visibility: hidden; pointer-events: none; }
 .scene .fig.office .jolt.on { visibility: visible; }
-.scene .fig.office .face { position: absolute; left: calc(1608 / 1920 * 100%); top: calc(140 / 1080 * 100%); width: calc(66 / 1920 * 100%); height: calc(66 / 1080 * 100%); }
-@media (max-width: 40rem) { .scene .fig.office .jolt, .scene .fig.office .face { display: none; } }
+.scene .fig.office .hit { position: absolute; }
+@media (max-width: 40rem) { .scene .fig.office .jolt, .scene .fig.office .hit { display: none; } }
 </style>
 </head>
 <body>
@@ -225,7 +224,7 @@ header .btn { align-self: center; }
   <div class="wrap">
     <h1 class="sr-only">Hutter Development Labs</h1>
     <div class="scene">
-      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""><span class="jolt" aria-hidden="true"></span><span class="face" aria-hidden="true"></span></div><img class="where" src="assets/serving_clients.webp" width="1856" height="222" alt="Serving clients globally."></div>
+      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""><span class="jolts" aria-hidden="true"></span></div><img class="where" src="assets/serving_clients.webp" width="1856" height="222" alt="Serving clients globally."></div>
     </div>
   </div>
 </main>
@@ -277,33 +276,43 @@ header .btn { align-self: center; }
 })();
 </script>
 <script>
-/* Jump scare: hover in front of his face, he jolts and yelps. Sound needs one click or tap on the page first (browser rule). Off under reduced motion. */
+/* Jump scares: hover (or click) a scene, its people jolt and yelp. Sound needs one click or tap on the page first (browser rule). Desktop only; off under reduced motion. */
 (function () {
-  var face = document.querySelector('.fig.office .face'), j = document.querySelector('.fig.office .jolt');
-  if (!face || !j || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var N = 18, busy = false, ac = null;
-  new Image().src = 'assets/office_jolt.webp';
+  var host = document.querySelector('.fig.office .jolts');
+  if (!host || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var fig = host.parentNode, W = 1920, H = 1080, ac = null;
+  var S = {"presentation":{"b":[192,128,149,137],"h":[189,155,203,220],"n":17},"conference":{"b":[416,136,308,153],"h":[424,169,288,204],"n":17},"collaboration":{"b":[816,110,235,184],"h":[821,153,243,220],"n":17},"laptop":{"b":[1270,149,124,133],"h":[1255,173,210,200],"n":17},"standing-desk":{"b":[1554,136,120,129],"h":[1564,152,154,221],"n":17},"water-cooler":{"b":[106,454,277,149],"h":[108,480,255,228],"n":17},"phone":{"b":[362,465,129,146],"h":[369,489,130,219],"n":17},"photocopier":{"b":[827,453,205,149],"h":[812,481,210,227],"n":17},"documents":{"b":[1345,460,216,144],"h":[1364,486,177,222],"n":17},"desktop":{"b":[1576,484,138,141],"h":[1568,511,211,197],"n":17},"conversation":{"b":[193,819,268,133],"h":[187,846,277,197],"n":17},"break":{"b":[503,807,195,220],"h":[513,841,188,204],"n":17},"mobile-laptop":{"b":[1318,796,131,145],"h":[1329,819,117,224],"n":17},"front-desk":{"b":[1601,799,90,114],"h":[1539,833,219,210],"n":17}};
+  function pct(v, t) { return (v / t * 100) + '%'; }
   function audio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
   document.addEventListener('pointerdown', audio, { once: true });
   function yelp() {
     if (!ac || ac.state !== 'running') return;
-    var t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    var t = ac.currentTime, p = 0.8 + Math.random() * 0.45, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
     o.type = 'sawtooth'; f.type = 'bandpass'; f.Q.value = 3;
-    o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(950, t + 0.07); o.frequency.exponentialRampToValueAtTime(520, t + 0.26);
+    o.frequency.setValueAtTime(380 * p, t); o.frequency.exponentialRampToValueAtTime(950 * p, t + 0.07); o.frequency.exponentialRampToValueAtTime(520 * p, t + 0.26);
     f.frequency.setValueAtTime(1100, t); f.frequency.exponentialRampToValueAtTime(1900, t + 0.08); f.frequency.exponentialRampToValueAtTime(1200, t + 0.26);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
     o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.32);
   }
-  function jolt() {
-    if (busy) return; busy = true; yelp();
-    var i = 0; j.style.backgroundPosition = '0% 0'; j.classList.add('on');
-    var id = setInterval(function () {
-      i++;
-      if (i >= N) { clearInterval(id); j.classList.remove('on'); setTimeout(function () { busy = false; }, 400); return; }
-      j.style.backgroundPosition = (i / (N - 1) * 100) + '% 0';
-    }, 1000 / 30);
-  }
-  face.addEventListener('mouseenter', jolt);
+  Object.keys(S).forEach(function (k) {
+    var d = S[k], b = d.b, h = d.h, busy = false;
+    var j = document.createElement('span'); j.className = 'jolt'; j.dataset.k = k;
+    j.style.cssText = 'left:' + pct(b[0], W) + ';top:' + pct(b[1], H) + ';width:' + pct(b[2], W) + ';height:' + pct(b[3], H) + ';background-size:' + (d.n * 100) + '% 100%';
+    var hit = document.createElement('span'); hit.className = 'hit';
+    hit.style.cssText = 'left:' + pct(h[0], W) + ';top:' + pct(h[1], H) + ';width:' + pct(h[2], W) + ';height:' + pct(h[3], H);
+    fig.insertBefore(j, host); fig.insertBefore(hit, host);
+    function go() {
+      if (busy) return; busy = true; yelp();
+      var i = 0; j.style.backgroundPosition = '0% 0'; j.classList.add('on');
+      var id = setInterval(function () {
+        i++;
+        if (i >= d.n) { clearInterval(id); j.classList.remove('on'); setTimeout(function () { busy = false; }, 400); return; }
+        j.style.backgroundPosition = (i / (d.n - 1) * 100) + '% 0';
+      }, 1000 / 30);
+    }
+    hit.addEventListener('mouseenter', go); hit.addEventListener('click', go);
+  });
+  addEventListener('load', function () { fig.querySelectorAll('.jolt').forEach(function (j) { j.style.backgroundImage = 'url(assets/jolt/' + j.dataset.k + '.webp)'; }); });
 })();
 </script>
 </body>
