@@ -169,6 +169,15 @@ header .btn { align-self: center; }
 }
 .scene .fig.office .rwall { display: none; position: absolute; top: 0; left: calc(787 / 806 * 100%); width: calc(26 / 806 * 100%); height: 100%; mix-blend-mode: multiply; }
 @media (max-width: 40rem) { .scene .fig.office .rwall { display: block; } }
+/* Jump scare (Matt 12/14): mouse in front of the top-right desk guy's face plays his jolt (Office-Jolt.svg, 18 frames, 0.6 s) and a yelp.
+   Video and jolt overlay are composited together, then the group multiplies onto the paper, so the white overlay hides him without a white box. */
+.scene .fig.office { position: relative; mix-blend-mode: multiply; }
+.scene .fig.office video, .scene .fig.office .rwall { mix-blend-mode: normal; }
+.scene .fig.office .jolt { position: absolute; left: calc(1555 / 1920 * 100%); top: calc(136 / 1080 * 100%); width: calc(142 / 1920 * 100%); height: calc(134 / 1080 * 100%);
+  background: url(assets/office_jolt.webp) 0 0 / 1800% 100% no-repeat; visibility: hidden; pointer-events: none; }
+.scene .fig.office .jolt.on { visibility: visible; }
+.scene .fig.office .face { position: absolute; left: calc(1608 / 1920 * 100%); top: calc(140 / 1080 * 100%); width: calc(66 / 1920 * 100%); height: calc(66 / 1080 * 100%); }
+@media (max-width: 40rem) { .scene .fig.office .jolt, .scene .fig.office .face { display: none; } }
 </style>
 </head>
 <body>
@@ -216,7 +225,7 @@ header .btn { align-self: center; }
   <div class="wrap">
     <h1 class="sr-only">Hutter Development Labs</h1>
     <div class="scene">
-      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""></div><img class="where" src="assets/serving_clients.webp" width="1856" height="222" alt="Serving clients globally."></div>
+      <div class="office-wrap"><div class="fig office"><video src="assets/office_loop.mp4" poster="assets/office_poster.webp" width="1920" height="1080" autoplay muted loop playsinline aria-label="Sketch of a three-storey office with people at work"></video><img class="rwall" src="assets/office_rwall.webp" alt=""><span class="jolt" aria-hidden="true"></span><span class="face" aria-hidden="true"></span></div><img class="where" src="assets/serving_clients.webp" width="1856" height="222" alt="Serving clients globally."></div>
     </div>
   </div>
 </main>
@@ -265,6 +274,36 @@ header .btn { align-self: center; }
   wm.addEventListener('mouseenter', hold); wm.addEventListener('focus', hold);
   wm.addEventListener('mouseleave', release); wm.addEventListener('blur', release);
   set(0); cycle(); setInterval(cycle, PERIOD);
+})();
+</script>
+<script>
+/* Jump scare: hover in front of his face, he jolts and yelps. Sound needs one click or tap on the page first (browser rule). Off under reduced motion. */
+(function () {
+  var face = document.querySelector('.fig.office .face'), j = document.querySelector('.fig.office .jolt');
+  if (!face || !j || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var N = 18, busy = false, ac = null;
+  new Image().src = 'assets/office_jolt.webp';
+  function audio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
+  document.addEventListener('pointerdown', audio, { once: true });
+  function yelp() {
+    if (!ac || ac.state !== 'running') return;
+    var t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; f.type = 'bandpass'; f.Q.value = 3;
+    o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(950, t + 0.07); o.frequency.exponentialRampToValueAtTime(520, t + 0.26);
+    f.frequency.setValueAtTime(1100, t); f.frequency.exponentialRampToValueAtTime(1900, t + 0.08); f.frequency.exponentialRampToValueAtTime(1200, t + 0.26);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.32);
+  }
+  function jolt() {
+    if (busy) return; busy = true; yelp();
+    var i = 0; j.style.backgroundPosition = '0% 0'; j.classList.add('on');
+    var id = setInterval(function () {
+      i++;
+      if (i >= N) { clearInterval(id); j.classList.remove('on'); setTimeout(function () { busy = false; }, 400); return; }
+      j.style.backgroundPosition = (i / (N - 1) * 100) + '% 0';
+    }, 1000 / 30);
+  }
+  face.addEventListener('mouseenter', jolt);
 })();
 </script>
 </body>
