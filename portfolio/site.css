@@ -1,0 +1,31 @@
+@font-face{font-family:DDIN;font-weight:400;src:url(fonts/DDIN-Regular.ttf) format("truetype")}
+@font-face{font-family:DDIN;font-weight:500;src:url(fonts/DDIN-Medium.ttf) format("truetype")}
+@font-face{font-family:DDIN;font-weight:700;src:url(fonts/DDIN-Bold.ttf) format("truetype")}
+:root{color-scheme:light;--frame:#000;--bg:#fff;--ink:#1a1a1a;--grey:#5c5c64;--rule:#d9d9de;--well:#efeff1;--flag:#d4521a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--frame);scroll-padding-top:80px}
+body{margin:0;background:var(--frame);color:var(--ink);font:400 17px/1.5 DDIN,"Arial Narrow",Arial,sans-serif;overflow-x:clip;padding:clamp(8px,1.4vw,14px)}
+.sheet{background:var(--bg);border-radius:8px;min-height:calc(100vh - 28px);overflow:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.lab{color:var(--grey);font-weight:500}
+.eye{color:var(--grey);font-weight:500;font-size:14px;letter-spacing:.08em}
+:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px max(4vw,18px)}
+nav .home{font-weight:700;font-size:20px;letter-spacing:.12em;text-decoration:none;margin-right:auto}
+nav .lk{text-decoration:none;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+nav .lk:hover,nav .lk.on{border-color:var(--flag)}
+nav .sz{color:var(--flag)}
+
+footer{border-top:3px solid var(--ink)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:baseline}
+footer b{font-size:clamp(26px,3.6vw,38px);margin-right:auto;letter-spacing:.06em}
+footer a{text-decoration:none;font-weight:500}
+footer span{color:var(--grey)}
+nav .lk.sz{font-weight:700}
