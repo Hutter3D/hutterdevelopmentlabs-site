@@ -17,7 +17,12 @@
   .sub { margin:14px 0 0; font-size:clamp(10px,1.6vw,13px); letter-spacing:.22em; color:var(--grey); text-transform:uppercase; }
   .contact { margin:20px 0 0; font-size:14px; color:var(--ink); }
   .contact a { color:var(--ink); text-decoration:none; }
-  .contact span { margin:0 10px; color:var(--rule); }
+  .contact .s { margin:0 10px; color:var(--rule); }
+  .contact a, .contact .it { white-space:nowrap; }
+  .sub br { display:none; }
+  @media (max-width:600px) { .sub .d { display:none; } .sub br { display:inline; } }
+  @media (max-width:520px) { .contact { font-size:clamp(11px,3.1vw,14px); } .contact .s { margin:0 clamp(4px,1.4vw,10px); } }
+  @media (max-width:359px) { .contact .g { display:block; } .contact .m { display:none; } }
   .dl { display:inline-block; margin-top:24px; padding:11px 22px; border:1px solid var(--head); color:var(--head); text-decoration:none; font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:.2em; }
   .dl:hover { background:var(--head); color:#fff; }
   main { max-width:1400px; margin:0 auto; padding:32px 20px 60px; }
@@ -29,8 +34,8 @@
 <body>
 <header>
   <h1>MATT HUTTER</h1>
-  <p class="sub">Hospitality Interior Designer &nbsp;|&nbsp; FF&amp;E &nbsp;|&nbsp; Design Standards</p>
-  <p class="contact"><a href="tel:+15308289986">530-828-9986</a><span>|</span><a href="mailto:hutter3D@gmail.com">hutter3D@gmail.com</a><span>|</span><a href="https://www.instagram.com/hutter3d/">@hutter3D</a><span>|</span>Chico, CA</p>
+  <p class="sub">Hospitality&nbsp;Interior&nbsp;Designer<span class="d"> &nbsp;|</span><br><span class="d">&nbsp;</span> FF&amp;E &nbsp;|&nbsp; Design&nbsp;Standards</p>
+  <p class="contact"><span class="g"><a href="tel:+15308289986">530-828-9986</a><span class="s">|</span><a href="mailto:hutter3D@gmail.com">hutter3D@gmail.com</a></span><span class="s m">|</span><span class="g"><a href="https://www.instagram.com/hutter3d/">@hutter3D</a><span class="s">|</span><span class="it">Chico, CA</span></span></p>
   <a class="dl" href="Matt-Hutter-Portfolio.pdf" download>DOWNLOAD PDF</a>
 </header>
 <main>
